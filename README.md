@@ -61,6 +61,16 @@ A.aspectGrid([{ name: 'Sun', lon: 280.5 }, { name: 'Jupiter', lon: 100.75 }]);
 
 Orbs differ between traditions, so treat these as a starting point and change them with `--orb name=degrees` or on the page.
 
+## Docker
+
+Public image (`node:20-alpine`, runs as a non-root user):
+
+```
+docker run --rm ghcr.io/blureshot/astro-aspect-angle-calc convert 123.456
+docker run --rm ghcr.io/blureshot/astro-aspect-angle-calc pair "15°27' Leo" 312.8 --minor
+docker run --rm -i ghcr.io/blureshot/astro-aspect-angle-calc grid - < points.txt
+```
+
 ## Tests
 
 ```sh
