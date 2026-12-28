@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Aspect Angle Calculator and Zodiac Longitude to DMS Converter</title>
+<meta name="description" content="Convert ecliptic longitude between decimal degrees, degrees minutes seconds and zodiac notation (15°27' Leo). Find conjunctions, sextiles, squares, trines and oppositions between points with editable orbs. Runs offline in the browser.">
+<link rel="canonical" href="https://blureshot.github.io/astro-aspect-angle-calc/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%231d4ed8'/%3E%3Cpath d='M8 2L13 11H3z' fill='none' stroke='%23fff' stroke-width='1.2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <h1>Aspect angle calculator and zodiac longitude converter</h1>
+  <p class="lead">Convert a longitude on the ecliptic between decimal degrees, degrees minutes seconds and zodiac notation. Measure the angle between two points and see which aspect it forms within your orbs, and whether it is applying or separating. Paste a list of points to get every aspect and a simple wheel. This is plain angle arithmetic: it does not compute planet positions, so enter longitudes from your ephemeris or chart software.</p>
+</header>
+
+<main class="grid">
+  <section class="card" id="conv">
+    <h2>1. Longitude converter</h2>
+    <label for="cIn">Longitude in any format</label>
+    <input id="cIn" value="15 Leo 27" spellcheck="false">
+    <p class="hint">123.456, 123°27'18", 123 27 18, 15°27' Leo, Leo 15°27', 15Le27</p>
+    <p class="err" id="cErr" hidden></p>
+    <div class="totals">
+      <div><span>Decimal</span><strong id="cDec">-</strong></div>
+      <div><span>DMS</span><strong id="cDms">-</strong></div>
+      <div class="big"><span>Zodiac</span><strong id="cZod">-</strong></div>
+      <div><span>Short</span><strong id="cShort">-</strong></div>
+    </div>
+  </section>
+
+  <section class="card" id="pair">
+    <h2>2. Two points</h2>
+    <div class="two">
+      <label>Point A<input id="pA" value="10 Aries" spellcheck="false"></label>
+      <label>Point B<input id="pB" value="8 Leo" spellcheck="false"></label>
+      <label>Speed A, degrees per day<input id="sA" value="" placeholder="optional, e.g. 1.0" inputmode="decimal"></label>
+      <label>Speed B, degrees per day<input id="sB" value="" placeholder="optional, -0.3 if retrograde" inputmode="decimal"></label>
+    </div>
+    <p class="err" id="pErr" hidden></p>
+    <div class="totals">
+      <div><span>Separation</span><strong id="pSep">-</strong></div>
+      <div class="big"><span>Aspect</span><strong id="pAsp">-</strong><em id="pOrb"></em></div>
+      <div><span>Midpoint</span><strong id="pMid">-</strong></div>
+    </div>
+  </section>
+
+  <section class="card wide" id="orbsCard">
+    <h2>Orbs</h2>
+    <p class="hint">Defaults are a common starting point, not a rule: traditions use different orbs. Changes apply to sections 2 and 3.</p>
+    <div class="orbs" id="orbs"></div>
+    <label class="check"><input type="checkbox" id="minor"> include semisextile (30°) and quincunx (150°)</label>
+  </section>
+
+  <section class="card wide" id="gridCard">
+    <h2>3. Aspect grid</h2>
+    <div class="two">
+      <div>
+        <label for="gIn">Points, one per line: name and longitude</label>
+        <textarea id="gIn" spellcheck="false" rows="9"># Example longitudes (made up, not a real chart)
+Sun 280.5
+Moon 15 Leo 27
+Mercury 265.2
+Venus Pisces 2°10'
+Mars 12°30' Aries
+Jupiter 100.75
+Saturn 8 Libra 40</textarea>
+        <p class="err" id="gErr" hidden></p>
+        <div class="tablewrap"><table id="gPts"><thead><tr><th>Point</th><th class="num">Longitude</th><th>Zodiac</th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <div class="wheelwrap"><svg id="wheel" viewBox="0 0 400 400" role="img" aria-label="Wheel with points and aspect lines"></svg></div>
+    </div>
+    <h3>Aspects, tightest first</h3>
+    <div class="tablewrap"><table id="gAsp"><thead><tr><th>Pair</th><th>Aspect</th><th class="num">Separation</th><th class="num">Orb used</th></tr></thead><tbody></tbody></table></div>
+  </section>
+</main>
+
+<section class="notes">
+  <h2>How it is calculated</h2>
+  <ul>
+    <li>Longitudes are taken modulo 360. The separation is the shorter arc between two points, so it is always between 0° and 180°.</li>
+    <li>An aspect is found when the separation is within the orb of its angle: 0°, 60°, 90°, 120° or 180°, plus 30° and 150° if you turn them on. If two aspects fit, the closer one wins.</li>
+    <li>With daily speeds the page moves both points forward by one hour. If the gap to the exact angle shrinks, the aspect is applying; if it grows, separating. Use a negative speed for a retrograde point.</li>
+    <li>Zodiac notation uses 30° signs starting at 0° Aries. Values are rounded to whole seconds with the carry applied, so 29°59'59.9" Pisces shows as 0°00'00" Aries.</li>
+  </ul>
+  <p>The same math runs from the command line: <code>node bin/aspect-calc.js pair "10 Aries" "8 Leo"</code>. Source and tests are on <a href="https://github.com/blureshot/astro-aspect-angle-calc">GitHub</a> under the MIT license.</p>
+</section>
+
+<footer>
+  <p>Want a full birth chart with planet positions computed for you? <a href="https://natalchat.com/?utm_source=github&amp;utm_campaign=aspect-angle-calc">NatalChat</a> builds a free natal chart from a birth date, time and place.</p>
+</footer>
+<script src="src/astro.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

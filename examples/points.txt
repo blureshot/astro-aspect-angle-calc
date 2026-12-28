@@ -1,0 +1,8 @@
+# Example longitudes (made up, not a real chart)
+Sun 280.5
+Moon 15 Leo 27
+Mercury 265.2
+Venus Pisces 2°10'
+Mars 12°30' Aries
+Jupiter 100.75
+Saturn 8 Libra 40

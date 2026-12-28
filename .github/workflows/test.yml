@@ -1,0 +1,20 @@
+name: test
+on:
+  push:
+  pull_request:
+jobs:
+  node:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [18, 20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: node --test test/*.test.js
+      - run: |
+          node bin/aspect-calc.js convert "15 Leo 27" 280.5
+          node bin/aspect-calc.js pair "10 Aries" "8 Leo" --speeds 1,0.1
+          node bin/aspect-calc.js grid examples/points.txt

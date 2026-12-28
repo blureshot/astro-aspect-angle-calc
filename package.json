@@ -1,0 +1,11 @@
+{
+  "name": "astro-aspect-angle-calc",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aspect angle calculator for ecliptic longitudes: conjunction, sextile, square, trine and opposition with editable orbs, applying or separating, plus a longitude, DMS and zodiac sign converter. Browser page and Node CLI, no dependencies.",
+  "license": "MIT",
+  "bin": { "aspect-calc": "bin/aspect-calc.js" },
+  "main": "src/astro.js",
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test test/*.test.js" }
+}
