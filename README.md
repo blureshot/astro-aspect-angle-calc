@@ -1,5 +1,9 @@
 # astro-aspect-angle-calc
 
+[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/blureshot/astro-aspect-angle-calc)
+
+Homebrew (macOS, Linux): `brew install blureshot/tap/astro-aspect-angle-calc`
+
 Angle arithmetic for ecliptic longitudes, as a browser page and a Node CLI with no dependencies:
 
 - **Converter** between decimal degrees, degrees minutes seconds and zodiac notation. Reads `123.456`, `123°27'18"`, `123 27 18`, `15°27' Leo`, `Leo 15°27'`, `15 Leo 27` and the short form `15Le27`. Rounds to whole seconds with the carry applied, including across sign boundaries.
